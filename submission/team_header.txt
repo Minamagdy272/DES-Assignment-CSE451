@@ -1,0 +1,7 @@
+/*
+ * CSE451 Computer & Network Security - Assignment 1: DES (ECB mode)
+ * Team members (replace placeholders with the names and IDs required by the assignment):
+ *   1. <name> <ID> - Person 1: key loader and key schedule
+ *   2. <name> <ID> - Person 2: DES core
+ *   3. <name> <ID> - Person 3: main, command line, and file I/O
+ */
