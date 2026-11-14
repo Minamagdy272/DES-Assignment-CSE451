@@ -1,22 +1,34 @@
-module initial_Permutation (
-    input logic [1:64] in_IP,
-    output logic [1:64] out_IP
-);
-localparam  int index_location [1:64];
-index_location = [
-    58, 50, 42, 34, 26, 18, 10, 2,
-    60, 52, 44, 36, 28, 20, 12, 4,
-    62, 54, 46, 38, 30, 22, 14, 6,
-    64, 56, 48, 40, 32, 24, 16, 8,
-    57, 49, 41, 33, 25, 17, 9, 1,
-    59, 51, 43, 35, 27, 19, 11, 3,
-    61, 53, 45, 37, 29, 21, 13, 5,
-    63, 55, 47, 39, 31, 23, 15, 7];
-    generate;
-        genvar i; 
-        for (i=1 ; i<65 ; i = i+1)
-            begin
-                out_IP[i] = in_IP [index_location[i]];
-            end
-    endgenerate
+module initial_Permutation_tb;
+
+    logic [1:64] in_IP_tb;
+    logic [1:64] out_IP_tb;
+
+    // DUT
+    initial_Permutation DUT (
+        .in_IP(in_IP_tb),
+        .out_IP(out_IP_tb)
+    );
+
+    initial begin
+
+        // Test Case 1
+        in_IP_tb = 64'h0123456789ABCDEF;
+
+        #10;
+
+        if (out_IP_tb == 64'hCC00CCFFF0AAF0AA) begin
+            $display("TEST PASSED");
+            $display("Input  = %h", in_IP_tb);
+            $display("Output = %h", out_IP_tb);
+        end
+        else begin
+            $display("TEST FAILED");
+            $display("Input    = %h", in_IP_tb);
+            $display("Expected = CC00CCFFF0AAF0AA");
+            $display("Actual   = %h", out_IP_tb);
+        end
+
+        $finish;
+    end
+
 endmodule
