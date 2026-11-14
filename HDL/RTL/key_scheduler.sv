@@ -3,7 +3,7 @@ module key_scheduler #(
 )(
     input logic [1:28] c_i_minus_1, d_i_minus_1,
     output logic [1:28] c_i, d_i,
-    output logic [1:56] k_i
+    output logic [1:48] k_i
 );
     left_Shift #(.shift_value (shift_value)) left_Shift_c (
         .in_LS(c_i_minus_1),
