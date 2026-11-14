@@ -54,7 +54,7 @@ module S_box (
         '{ 2,  1, 14,  7,  4, 10,  8, 13, 15, 12,  9,  0,  3,  5,  6, 11}
     };
     logic [1:6] row1,row2,row3,row4,row5,row6,row7,row8;
-    logic [1:4] col1,col2,col3,col4,col5,col6,col7,row8;
+    logic [1:4] col1,col2,col3,col4,col5,col6,col7,col8;
     
     assign row1 = {in_S[1], in_S[6]};
     assign col1 = in_S[2:5];
@@ -80,7 +80,7 @@ module S_box (
     assign row8 = {in_S[43], in_S[48]};
     assign col8 = in_S[44:47];
 
-    logic [1:4] out_S1, out_S2, out_S3, out_S4;
+    logic [1:4] out_S1, out_S2, out_S3, out_S4, out_S5 , out_S6 , out_S7 , out_S8;
 
     always_comb begin
         out_S1 = S1[row1][col1];
