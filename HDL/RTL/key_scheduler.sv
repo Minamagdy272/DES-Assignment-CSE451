@@ -14,7 +14,7 @@ module key_scheduler #(
         .out_LS(d_i)
     );
 
-    permutation_Choice_2 (
+    permutation_Choice_2 PC2_inst (
         .in_PC2({c_i, d_i}),
         .out_PC2(k_i)
     );
