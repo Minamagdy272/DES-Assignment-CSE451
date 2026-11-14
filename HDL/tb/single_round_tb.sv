@@ -1,115 +1,75 @@
+module single_round_tb;
 
-module S_Box_tb;
+    logic [1:32] in_L, in_R;
+    logic [1:28] in_key_L, in_key_R;
 
-    logic [1:48] in_SBOX_tb;
-    logic [1:32] out_SBOX_tb;
-
-    integer pass_count = 0;
-    integer fail_count = 0;
+    logic [1:32] out_L, out_R;
+    logic [1:28] out_key_L, out_key_R;
 
     // DUT
-    S_box DUT (
-        .in_S(in_SBOX_tb),
-        .out_S(out_SBOX_tb)
+    single_round #(
+        .shift_value(1)
+    ) DUT (
+        .in_L(in_L),
+        .in_R(in_R),
+        .in_key_L(in_key_L),
+        .in_key_R(in_key_R),
+        .out_L(out_L),
+        .out_R(out_R),
+        .out_key_L(out_key_L),
+        .out_key_R(out_key_R)
     );
 
     initial begin
-in_SBOX_tb = 48'h000000000000;
-    
-    #10;
-    
-    $display("================================");
-    $display("Input       = %h", in_SBOX_tb);
-    $display("DUT Input   = %h", DUT.in_S);
-    $display("Row1        = %b", DUT.row1);
-    $display("Col1        = %b", DUT.col1);
-    $display("S1[0][0]    = %h", DUT.S1[0][0]);
-    $display("S1 Output   = %h", DUT.out_S1);
-    $display("S2 Output   = %h", DUT.out_S2);
-    $display("Final Output= %h", out_SBOX_tb);
-    $display("================================");
-        // Test Case 1: All zeros
-        in_SBOX_tb = 48'h000000000000;
+        $display("BEGIN single_round_tb test");
+        // Standard DES test vector
+        in_L     = 32'hCC00CCFF;
+        in_R     = 32'hF0AAF0AA;
+        in_key_L = 28'hF0CCAAF;
+        in_key_R = 28'h556678F;
+
         #10;
 
-        if (out_SBOX_tb === 32'hEFA72C4D) begin
-            $display("TEST 1 PASSED");
-            pass_count = pass_count + 1;
-        end
-        else begin
-            $display("TEST 1 FAILED");
-            $display("Expected = %h", 32'hEFA72C4D);
-            $display("Actual   = %h", out_SBOX_tb);
-            fail_count = fail_count + 1;
-        end
+        $display("--------------------------------");
+        $display("       DES SINGLE ROUND TEST");
+        $display("--------------------------------");
 
+        $display("L0 = %h", in_L);
+        $display("R0 = %h", in_R);
 
-        // Test Case 2: All ones
-        in_SBOX_tb = 48'hFFFFFFFFFFFF;
-        #10;
+        $display("L1 = %h", out_L);
+        $display("R1 = %h", out_R);
 
-        if (out_SBOX_tb === 32'h283CD3A5) begin
-            $display("TEST 2 PASSED");
-            pass_count = pass_count + 1;
-        end
-        else begin
-            $display("TEST 2 FAILED");
-            $display("Expected = %h", 32'h283CD3A5);
-            $display("Actual   = %h", out_SBOX_tb);
-            fail_count = fail_count + 1;
-        end
+        $display("C1 = %h", out_key_L);
+        $display("D1 = %h", out_key_R);
 
-
-        // Test Case 3: Different input pattern
-        in_SBOX_tb = 48'h123456789ABC;
-        #10;
-
-        if (out_SBOX_tb === 32'hD8259735) begin
-            $display("TEST 3 PASSED");
-            pass_count = pass_count + 1;
-        end
-        else begin
-            $display("TEST 3 FAILED");
-            $display("Input    = %h", in_SBOX_tb);
-            $display("Expected = %h", 32'hD8259735);
-            $display("Actual   = %h", out_SBOX_tb);
-            fail_count = fail_count + 1;
-        end
-
-
-        // Test Case 4: Reference S1-S8 testcase
-        in_SBOX_tb = 48'b011100_010001_011100_110010_111000_010101_110011_110000;
-        #10;
-
-        if (out_SBOX_tb === 32'h0C216D50) begin
-            $display("TEST 4 PASSED");
-            pass_count = pass_count + 1;
-        end
-        else begin
-            $display("TEST 4 FAILED");
-            $display("Expected = %h", 32'h0C216D50);
-            $display("Actual   = %h", out_SBOX_tb);
-            fail_count = fail_count + 1;
-        end
-
-
-        // Final Test Summary
-        $display("");
-        $display("================================");
-        $display("         TEST SUMMARY");
-        $display("================================");
-        $display("Total Tests : 4");
-        $display("Passed      : %0d", pass_count);
-        $display("Failed      : %0d", fail_count);
-        $display("================================");
-
-        if (fail_count == 0)
-            $display("ALL TESTS PASSED!");
+        // Check L1
+        if (out_L === 32'hF0AAF0AA)
+            $display("L1 TEST PASSED");
         else
-            $display("SOME TESTS FAILED!");
+            $error("L1 TEST FAILED");
+
+        // Check R1
+        if (out_R === 32'hEF4A6544)
+            $display("R1 TEST PASSED");
+        else
+            $error("R1 TEST FAILED");
+
+        // Check C1
+        if (out_key_L === 28'hE19955F)
+            $display("C1 TEST PASSED");
+        else
+            $error("C1 TEST FAILED");
+
+        // Check D1
+        if (out_key_R === 28'hAACCF1E)
+            $display("D1 TEST PASSED");
+        else
+            $error("D1 TEST FAILED");
+
+        $display("--------------------------------");
 
         $finish;
-
     end
 
 endmodule
