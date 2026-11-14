@@ -48,13 +48,13 @@ in_SBOX_tb = 48'h000000000000;
         in_SBOX_tb = 48'hFFFFFFFFFFFF;
         #10;
 
-        if (out_SBOX_tb === 32'h283CD3A5) begin
+        if (out_SBOX_tb === 32'hD9CE3DCB) begin
             $display("TEST 2 PASSED");
             pass_count = pass_count + 1;
         end
         else begin
             $display("TEST 2 FAILED");
-            $display("Expected = %h", 32'h283CD3A5);
+            $display("Expected = %h", 32'hD9CE3DCB);
             $display("Actual   = %h", out_SBOX_tb);
             fail_count = fail_count + 1;
         end
