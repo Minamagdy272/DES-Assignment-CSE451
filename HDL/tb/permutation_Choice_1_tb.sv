@@ -11,6 +11,7 @@ module permutation_Choice_1_tb;
     );
 
     initial begin
+        $display("BEGIN permutation_Choice_1 test");
 
         // Test Case 1
         in_PC1_tb = 64'h133457799BBCDFF1;
@@ -23,13 +24,11 @@ module permutation_Choice_1_tb;
             $display("Output = %h", out_PC1_tb);
         end
         else begin
-            $display("TEST FAILED");
-            $display("Input    = %h", in_PC1_tb);
-            $display("Expected = F0CCAAF556678F");
-            $display("Actual   = %h", out_PC1_tb);
+            $error("TEST FAILED: input %h, expected F0CCAAF556678F, got %h",
+                   in_PC1_tb, out_PC1_tb);
         end
 
-        $finish;
+        $display("END permutation_Choice_1 test");
     end
 
 endmodule

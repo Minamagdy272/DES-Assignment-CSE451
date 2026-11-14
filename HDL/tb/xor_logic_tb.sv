@@ -23,6 +23,7 @@ module xor_logic_tb;
     );
 
     initial begin
+        $display("BEGIN xor_logic test");
 
         // Test Case 1: All zeros
         in1_32_tb = '0;
@@ -36,12 +37,12 @@ module xor_logic_tb;
         if (out_32_tb === (in1_32_tb ^ in2_32_tb))
             $display("32-bit Test 1 PASSED");
         else
-            $display("32-bit Test 1 FAILED");
+            $error("32-bit Test 1 FAILED");
 
         if (out_48_tb === (in1_48_tb ^ in2_48_tb))
             $display("48-bit Test 1 PASSED");
         else
-            $display("48-bit Test 1 FAILED");
+            $error("48-bit Test 1 FAILED");
 
 
         // Test Case 2: All ones XOR all zeros
@@ -56,12 +57,12 @@ module xor_logic_tb;
         if (out_32_tb === (in1_32_tb ^ in2_32_tb))
             $display("32-bit Test 2 PASSED");
         else
-            $display("32-bit Test 2 FAILED");
+            $error("32-bit Test 2 FAILED");
 
         if (out_48_tb === (in1_48_tb ^ in2_48_tb))
             $display("48-bit Test 2 PASSED");
         else
-            $display("48-bit Test 2 FAILED");
+            $error("48-bit Test 2 FAILED");
 
 
         // Test Case 3: Different patterns
@@ -76,12 +77,12 @@ module xor_logic_tb;
         if (out_32_tb === (in1_32_tb ^ in2_32_tb))
             $display("32-bit Test 3 PASSED");
         else
-            $display("32-bit Test 3 FAILED");
+            $error("32-bit Test 3 FAILED");
 
         if (out_48_tb === (in1_48_tb ^ in2_48_tb))
             $display("48-bit Test 3 PASSED");
         else
-            $display("48-bit Test 3 FAILED");
+            $error("48-bit Test 3 FAILED");
 
 
         // Test Case 4: Same inputs
@@ -96,14 +97,14 @@ module xor_logic_tb;
         if (out_32_tb === (in1_32_tb ^ in2_32_tb))
             $display("32-bit Test 4 PASSED");
         else
-            $display("32-bit Test 4 FAILED");
+            $error("32-bit Test 4 FAILED");
 
         if (out_48_tb === (in1_48_tb ^ in2_48_tb))
             $display("48-bit Test 4 PASSED");
         else
-            $display("48-bit Test 4 FAILED");
+            $error("48-bit Test 4 FAILED");
 
-        $finish;
+        $display("END xor_logic test");
     end
 
 endmodule

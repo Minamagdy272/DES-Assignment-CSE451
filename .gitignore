@@ -1,1 +1,2 @@
-/HDL/sim/
+/HDL/sim/*
+!/HDL/sim/run.do

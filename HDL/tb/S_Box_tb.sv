@@ -14,10 +14,12 @@ module S_Box_tb;
     );
 
     initial begin
+        $display("BEGIN S_Box test");
+
 in_SBOX_tb = 48'h000000000000;
     
     #10;
-    
+    /*
     $display("================================");
     $display("Input       = %h", in_SBOX_tb);
     $display("DUT Input   = %h", DUT.in_S);
@@ -28,6 +30,7 @@ in_SBOX_tb = 48'h000000000000;
     $display("S2 Output   = %h", DUT.out_S2);
     $display("Final Output= %h", out_SBOX_tb);
     $display("================================");
+    */
         // Test Case 1: All zeros
         in_SBOX_tb = 48'h000000000000;
         #10;
@@ -37,9 +40,7 @@ in_SBOX_tb = 48'h000000000000;
             pass_count = pass_count + 1;
         end
         else begin
-            $display("TEST 1 FAILED");
-            $display("Expected = %h", 32'hEFA72C4D);
-            $display("Actual   = %h", out_SBOX_tb);
+            $error("TEST 1 FAILED: expected EFA72C4D, got %h", out_SBOX_tb);
             fail_count = fail_count + 1;
         end
 
@@ -53,9 +54,7 @@ in_SBOX_tb = 48'h000000000000;
             pass_count = pass_count + 1;
         end
         else begin
-            $display("TEST 2 FAILED");
-            $display("Expected = %h", 32'hD9CE3DCB);
-            $display("Actual   = %h", out_SBOX_tb);
+            $error("TEST 2 FAILED: expected D9CE3DCB, got %h", out_SBOX_tb);
             fail_count = fail_count + 1;
         end
 
@@ -69,10 +68,8 @@ in_SBOX_tb = 48'h000000000000;
             pass_count = pass_count + 1;
         end
         else begin
-            $display("TEST 3 FAILED");
-            $display("Input    = %h", in_SBOX_tb);
-            $display("Expected = %h", 32'hD8259735);
-            $display("Actual   = %h", out_SBOX_tb);
+            $error("TEST 3 FAILED: input %h, expected D8259735, got %h",
+                   in_SBOX_tb, out_SBOX_tb);
             fail_count = fail_count + 1;
         end
 
@@ -86,9 +83,7 @@ in_SBOX_tb = 48'h000000000000;
             pass_count = pass_count + 1;
         end
         else begin
-            $display("TEST 4 FAILED");
-            $display("Expected = %h", 32'h0C216D50);
-            $display("Actual   = %h", out_SBOX_tb);
+            $error("TEST 4 FAILED: expected 0C216D50, got %h", out_SBOX_tb);
             fail_count = fail_count + 1;
         end
 
@@ -96,7 +91,7 @@ in_SBOX_tb = 48'h000000000000;
         // Final Test Summary
         $display("");
         $display("================================");
-        $display("         TEST SUMMARY");
+        $display("         S-BOX TEST SUMMARY");
         $display("================================");
         $display("Total Tests : 4");
         $display("Passed      : %0d", pass_count);
@@ -104,12 +99,11 @@ in_SBOX_tb = 48'h000000000000;
         $display("================================");
 
         if (fail_count == 0)
-            $display("ALL TESTS PASSED!");
+            $display("S-BOX TESTS PASSED!");
         else
-            $display("SOME TESTS FAILED!");
+            $error("SOME TESTS FAILED: %0d failure(s)", fail_count);
 
-        $finish;
-
+        $display("END S_Box test");
     end
 
 endmodule

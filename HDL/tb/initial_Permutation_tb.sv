@@ -10,6 +10,7 @@ module initial_Permutation_tb;
     );
 
     initial begin
+        $display("BEGIN initial_Permutation test");
 
         // Test Case 1
         in_IP_tb = 64'h0123456789ABCDEF;
@@ -22,13 +23,11 @@ module initial_Permutation_tb;
             $display("Output = %h", out_IP_tb);
         end
         else begin
-            $display("TEST FAILED");
-            $display("Input    = %h", in_IP_tb);
-            $display("Expected = CC00CCFFF0AAF0AA");
-            $display("Actual   = %h", out_IP_tb);
+            $error("TEST FAILED: input %h, expected CC00CCFFF0AAF0AA, got %h",
+                   in_IP_tb, out_IP_tb);
         end
 
-        $finish;
+        $display("END initial_Permutation test");
     end
 
 endmodule

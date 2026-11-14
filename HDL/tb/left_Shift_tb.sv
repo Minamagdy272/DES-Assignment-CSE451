@@ -26,6 +26,7 @@ module left_Shift_tb;
     );
 
     initial begin
+        $display("BEGIN left_Shift test");
 
         in_LS = 28'b1001011010110010110101101011;
 
@@ -42,24 +43,24 @@ module left_Shift_tb;
         if (out_LS1 === {in_LS[2:28], in_LS[1:1]})
             $display("Shift 1: PASSED");
         else
-            $display("Shift 1: FAILED");
+            $error("Shift 1: FAILED");
 
         if (out_LS2 === {in_LS[3:28], in_LS[1:2]})
             $display("Shift 2: PASSED");
         else
-            $display("Shift 2: FAILED");
+            $error("Shift 2: FAILED");
 
         if (out_LS3 === {in_LS[4:28], in_LS[1:3]})
             $display("Shift 3: PASSED");
         else
-            $display("Shift 3: FAILED");
+            $error("Shift 3: FAILED");
 
         if (out_LS4 === {in_LS[5:28], in_LS[1:4]})
             $display("Shift 4: PASSED");
         else
-            $display("Shift 4: FAILED");
+            $error("Shift 4: FAILED");
 
-        $finish;
+        $display("END left_Shift test");
     end
 
 endmodule

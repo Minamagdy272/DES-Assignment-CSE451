@@ -5,6 +5,7 @@ module swap_tb ();
     swap dut (.*);
 
     initial begin
+        $display("BEGIN swap test");
         in_SWAP = 64'hffff_ffff_0000_0000;
     end
 
@@ -13,6 +14,6 @@ module swap_tb ();
             $display("Swap testcase successful");
         else
             $error("Expected 0000_0000_ffff_ffff, got %h", out_SWAP);
-        $finish;
+        $display("END swap test");
     end
 endmodule

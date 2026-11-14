@@ -7,6 +7,7 @@ module inverse_Initial_Permutation_tb ();
 
 
     initial begin
+        $display("BEGIN inverse_Initial_Permutation test");
         in_IP_INV = 64'hD3A5_7C19_E6B2_480F;
         
     end
@@ -14,6 +15,6 @@ module inverse_Initial_Permutation_tb ();
     always @(out_IP_INV) begin
         assert (out_IP_INV === 64'h53E2_960F_65B4_CCF0) $display ("INV IP Testcase successfull");
         else $error("Expected 53E2_960F_65B4_CCF0, got %h", out_IP_INV);
-        $finish;
+        $display("END inverse_Initial_Permutation test");
     end
 endmodule

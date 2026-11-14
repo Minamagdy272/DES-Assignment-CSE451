@@ -5,6 +5,7 @@ module permutation_Choice_2_tb ();
     permutation_Choice_2 dut (.*);
 
     initial begin
+        $display("BEGIN permutation_Choice_2 test");
         in_PC2 = 56'b1110000_1100110_0101010_1000001_0101010_1100110_0111100_0000001;
     end
 
@@ -13,6 +14,6 @@ module permutation_Choice_2_tb ();
             $display("PC2 Testcase successful");
         else
             $error("Expected 0B02679B49A5, got %h", out_PC2);
-        $finish;
+        $display("END permutation_Choice_2 test");
     end
 endmodule
