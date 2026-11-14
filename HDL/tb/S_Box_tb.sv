@@ -45,6 +45,17 @@ module S_Box_tb;
         $display("TEST 3: DIFFERENT INPUT");
         $display("Input  = %h", in_SBOX_tb);
         $display("Output = %h", out_SBOX_tb);
+
+        // Test Case 4: Reference S1-S8 testcase
+        in_SBOX_tb = 48'b011100_010001_011100_110010_111000_010101_110011_110000;
+
+        #10;
+
+        assert (out_SBOX_tb === 32'b0000_1100_0010_0001_0110_1101_0101_0000)
+            $display("S-box testcase successful for S1-S8");
+        else
+            $error("Expected 0C216D50, got %h", out_SBOX_tb);
+
         $finish;
 
     end
