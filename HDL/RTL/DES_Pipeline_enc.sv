@@ -36,6 +36,7 @@ module DES_Pipeline_enc (
         .clk (clk),
         .rst (rst),
         .out_text (ciphertext),
+        .out_key (),
         .valid_out (valid_out)
     );
 
