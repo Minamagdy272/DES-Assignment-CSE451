@@ -33,6 +33,8 @@ foreach testbench {
     DES_Pipeline_enc_tb
     Feistel_tb
     key_scheduler_tb
+    DES_tb
+    DES_Pipeline_tb
 } {
     run_testbench $testbench
 }
