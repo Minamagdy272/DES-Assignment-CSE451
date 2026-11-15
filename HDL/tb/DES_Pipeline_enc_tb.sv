@@ -191,7 +191,7 @@ module DES_Pipeline_enc_tb;
             $display("STATUS: TESTBENCH FAILED!");
         $display("======================================================================");
 
-        $finish;
+        // $finish;
     end
 
 endmodule

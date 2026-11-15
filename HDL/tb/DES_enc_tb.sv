@@ -87,7 +87,7 @@ module DES_enc_tb;
 
         $display("======================================");
 
-        $finish;
+        // $finish;
     end
 
 endmodule

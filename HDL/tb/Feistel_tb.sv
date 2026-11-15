@@ -76,7 +76,7 @@ module Feistel_tb;
 
         $display("--------------------------------");
 
-        $finish;
+        // $finish;
 
     end
 

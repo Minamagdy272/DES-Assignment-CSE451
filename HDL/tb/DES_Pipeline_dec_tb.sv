@@ -137,14 +137,14 @@ module DES_Pipeline_dec_tb;
 
         $display("======================================");
 
-        $finish;
+        $stop;
     end
 
     // Watchdog: prevent simulation from running indefinitely
     initial begin
         #1000;
         $error("ERROR: Simulation timeout!");
-        $finish;
+        $stop;
     end
 
 endmodule

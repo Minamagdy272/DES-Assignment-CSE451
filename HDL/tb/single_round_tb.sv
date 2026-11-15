@@ -69,7 +69,7 @@ module single_round_tb;
 
         $display("--------------------------------");
 
-        $finish;
+        // $finish;
     end
 
 endmodule
