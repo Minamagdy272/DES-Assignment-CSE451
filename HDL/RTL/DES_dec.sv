@@ -4,14 +4,14 @@ module DES_dec (
     output logic [1:64] plaintext
 );
     localparam int shift_values [1:16] = '{
-        0, 27, 25, 25,
-        25, 25, 25, 25,
-        27, 25, 25, 25,
-        25, 25, 25, 27
+        0,  27, 26, 26,
+        26, 26, 26, 26,
+        27, 26, 26, 26,
+        26, 26, 26, 27
     };
 
-    logic [1:32] l_i, r_i [0:16];
-    logic [1:28] k_l_i, k_r_i [0:16];
+    logic [1:32] l_i [0:16], r_i [0:16];
+    logic [1:28] k_l_i [0:16], k_r_i [0:16];
     logic [1:64] ip_out, swap_out;
 
     initial_Permutation IP_inst (
