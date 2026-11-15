@@ -16,7 +16,7 @@ if (last)
                 if (!rst)
                     begin
                         out_text <= 0 ;
-                        valid_in <= 0 ;
+                        valid_out <= 0 ;
                     end
                 else
                     begin
